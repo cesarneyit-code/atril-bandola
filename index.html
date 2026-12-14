@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#103d34">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'self'; worker-src 'self'">
+<title>Bandola llanera · Método de estudio</title>
+<link rel="icon" type="image/svg+xml" href="marca.svg">
+<link rel="stylesheet" href="portada.css">
+<script defer src="acceso.js"></script>
+</head>
+<body>
+<main id="portada">
+<header><img src="marca.svg" alt="" width="43" height="43"><span>Método de estudio</span><span class="edicion">Edición personal</span></header>
+<section class="paisaje">
+<div><p>Escuchar · Leer · Tocar</p><h1>Bandola<br>llanera</h1></div>
+</section>
+<div class="cuerpo">
+<section class="presentacion"><h2>Tu espacio de práctica</h2>
+<p>Empieza por el curso o elige una obra. En el atril puedes escuchar, seguir la tablatura y repetir los compases que quieras trabajar.</p>
+<p>Al volver, <strong>Mi práctica</strong> te lleva al punto donde quedaste en este navegador.</p>
+</section>
+<section class="acceso" aria-label="Acceso privado">
+<form id="abrir" autocomplete="off">
+<label for="clave">Clave privada del método</label>
+<div class="entrada"><input type="password" id="clave" placeholder="Pega aquí la clave" required autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="pista"><button id="ver" type="button" aria-pressed="false">Mostrar</button></div>
+<p id="pista">Tu contraseña de GitHub nunca se pide aquí.</p>
+<button id="entrar" type="submit" disabled>Abrir el método <span aria-hidden="true">→</span></button>
+<p role="status" id="estado" aria-live="polite">Preparando el acceso seguro…</p>
+</form>
+<a class="ayuda" target="_blank" rel="noopener noreferrer" href="https://github.com/cesarneyit-code/metodo-bandola-llanera-privado/blob/main/ACCESO.md">Consultar mi clave en GitHub privado <span aria-hidden="true">↗</span></a>
+<noscript>Activa JavaScript para abrir el material cifrado.</noscript>
+</section>
+</div>
+<footer><span>Bandola llanera</span><span>El contenido se descifra en tu dispositivo.</span></footer>
+</main>
+<div id="lector" hidden></div>
+</body></html>

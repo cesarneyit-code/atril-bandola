@@ -1,0 +1,47 @@
+*{box-sizing:border-box}
+:root{--verde:#103d34;--tinta:#193e35;--rojo:#993f20;--papel:#fbf8ee;--linea:#d8d4c5}
+body{margin:0;background:var(--papel);color:var(--tinta);font:17px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:1192px;margin:auto;width:92%}
+header,footer{display:flex;align-items:center;gap:12px}
+header{min-height:78px;font-size:18px;font-weight:650;letter-spacing:-.025em}
+.edicion{margin-left:auto;color:#50685e;font-size:14px;font-weight:450;letter-spacing:0}
+.paisaje{isolation:isolate;background:var(--verde) url(portada.jpg) center right / cover no-repeat;aspect-ratio:3.43;display:flex;align-items:center;border-radius:20px;overflow:hidden}
+.paisaje div{padding:4% 7%}
+.paisaje p{color:#f8cf91;font-size:clamp(.72rem,1.1vw,1rem);letter-spacing:.15em;font-weight:650;text-transform:uppercase;margin:0 0 1.1em}
+h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:normal;letter-spacing:-.045em;line-height:.94;margin:0}
+h1{font-size:clamp(3.2rem,7.45vw,6.4rem);color:#fff4d9}
+h2{font-size:clamp(2rem,3.1vw,2.65rem);line-height:1.1;margin:0 0 20px}
+.cuerpo{display:grid;grid-template-columns:1.1fr 1fr;gap:9%;padding:clamp(34px,4.2vw,58px) 7%}
+.presentacion p{max-width:41ch;color:#39594f;margin:0 0 15px}
+.acceso{max-width:32rem;width:100%}
+label{font-weight:650}
+button,input{font:inherit;border:0;background:none;color:inherit}
+button{cursor:pointer;font-weight:600}
+button:disabled{opacity:.6;cursor:wait}
+.entrada{margin-top:8px;border:1px solid #8c9e92;border-radius:10px;background:#fffdf8;display:flex}
+input{min-width:0;flex:1;padding:13px 12px;outline:none}
+#ver{color:var(--rojo);padding:8px 14px;font-size:14px}
+#pista,#estado,.ayuda,footer{font-size:14px}
+#pista{margin:6px 0 16px;color:#51685e}
+#entrar{width:100%;background:var(--verde);color:#fffefa;border-radius:10px;padding:12px 19px;display:flex;justify-content:space-between;align-items:center}
+#entrar:hover{background:#205847}
+#estado{margin:10px 0;color:#943819}
+#estado:empty{margin:0}
+.ayuda{display:inline-block;color:var(--rojo);font-weight:550;text-underline-offset:4px;margin-top:14px}
+a:focus-visible,button:focus-visible,.entrada:focus-within{outline:3px solid #cd7537;outline-offset:3px}
+footer{border-top:1px solid var(--linea);justify-content:space-between;padding:22px 0 30px;color:#54695f}
+#lector,iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--papel)}
+[hidden]{display:none!important}
+@media(max-width:760px){
+header{min-height:62px;font-size:16px;gap:7px}header img{width:34px;height:34px}.edicion{font-size:12px}
+main{width:92%}
+.paisaje{aspect-ratio:2.25;background-size:132% auto;background-position:69% center;position:relative;border-radius:14px}
+.paisaje:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#103d34 2%,#103d34b3 31%,transparent 66%)}
+.paisaje p{font-size:clamp(.54rem,2.05vw,.82rem);margin-bottom:10px;letter-spacing:.09em}
+h1{font-size:clamp(2.2rem,10.5vw,4.5rem)}
+.cuerpo{display:flex;flex-direction:column;gap:32px;padding:26px 4% 18px}
+.acceso{order:-1;max-width:none}
+.presentacion p{max-width:100%;font-size:16px}
+h2{font-size:1.8rem;margin-bottom:12px}
+footer{flex-wrap:wrap;gap:2px}
+}
