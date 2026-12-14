@@ -76,6 +76,24 @@ function rangeFor(header,size){
 }
 const basic={'Cache-Control':'private, no-store, max-age=0','Referrer-Policy':'no-referrer','X-Content-Type-Options':'nosniff'};
 function errorResponse(code){return new Response('Material no disponible. Vuelve a la portada para abrir el método.',{status:code,headers:{...basic,'Content-Type':'text/plain; charset=utf-8'}})}
+// Add the download helper to reader pages after decryption. Preserve the
+// encrypted originals, media byte ranges and non-navigation requests.
+function withDownloads(stream){
+ const tag='<script defer src="'+base.pathname+'descargas.js?v=3"></script>';
+ const marker='<meta charset="utf-8">';
+ let head='',done=false;
+ return stream.pipeThrough(new TextDecoderStream()).pipeThrough(new TransformStream({
+  transform(chunk,out){
+   if(done){out.enqueue(chunk);return}
+   head+=chunk;
+   if(head.includes(marker)||head.length>=1024){
+    out.enqueue(head.replace(marker,marker+tag));
+    head='';done=true;
+   }
+  },
+  flush(out){if(head)out.enqueue(head)}
+ })).pipeThrough(new TextEncoderStream());
+}
 async function serve(request,url){
  if(!['GET','HEAD'].includes(request.method))return errorResponse(405);
  const parts=url.pathname.slice(prefix.length).split('/'),sid=parts.shift();
@@ -114,6 +132,10 @@ async function serve(request,url){
    const data=new Uint8Array(await new Response(stream).arrayBuffer());
    return new Response(data.subarray(lo,hi+1),init);
   }
+ }
+ if(!range&&request.mode==='navigate'&&type.startsWith('text/html')){
+  h.delete('Content-Length');
+  stream=withDownloads(stream);
  }
  return new Response(stream,init);
 }
