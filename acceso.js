@@ -89,14 +89,14 @@
     const pw=input.value.trim().toLowerCase().replace(/[-\s]/g,'');
     if(!/^[a-f0-9]{40}$/.test(pw))throw Error('clave');
     const raw=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
-    const res=await fetch(new URL('catalogo.bin',base),{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(30000)});
+    const res=await fetch(new URL(location.hash==='#clase'?'catalogo.bin?v=2':'catalogo.bin',base),{cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(30000)});
     if(!res.ok)throw Error('red');
     const data=new Uint8Array(await res.arrayBuffer());
     const [key,notes]=await Promise.all([keyFor(raw,data.slice(0,16),['decrypt']),keyFor(raw,enc.encode(storage),['encrypt','decrypt'])]);
     let clear;
     try{clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(16,28),additionalData:enc.encode('catalogo-v1')},key,data.slice(28))}
     catch{throw Error('clave')}
-    const {B,records}=JSON.parse(dec.decode(clear));
+    const {B,records,practice}=JSON.parse(dec.decode(clear));
     if(!records['Inicio.html'])throw Error('red');
     stateKey=notes;avance=await restore();
     const sid=Array.from(random(16),v=>v.toString(16).padStart(2,'0')).join('');
@@ -106,7 +106,8 @@
     const frame=document.createElement('iframe');
     frame.title='Método de bandola llanera';
     frame.allow='autoplay; fullscreen';
-    frame.src=new URL('material/'+sid+'/Inicio.html',base).href;
+    const entry=location.hash==='#clase'&&practice&&Object.hasOwn(records,practice)?practice:'Inicio.html';
+    frame.src=new URL('material/'+sid+'/'+entry,base).href;
     $('lector').replaceChildren(frame);$('lector').hidden=false;$('portada').hidden=true;
     estado.textContent='';
   }catch(err){
